@@ -97,7 +97,7 @@ const night=new THREE.Color(0x0a1822),day=new THREE.Color(0xa9c6cf),dusk=new THR
 let ang=2.55,dist=innerWidth<innerHeight?5200:4300,htick=0;const setCam=()=>{C.position.set(O.target.x+Math.sin(ang)*dist*.86,dist*.56,O.target.z+Math.cos(ang)*dist*.86)};setCam();
 function frame(dt){if(playing){T+=dt*1.6;if(T>=47.9){T=47.9;playing=false;pb()}}fixed+=(fixT-fixed)*Math.min(1,dt*1.5);
  if(!touched&&!REC){ang+=dt*.03;setCam()}O.update();
- const m=met(T),e=emit(T),h=T%24,sl=Math.max(0,Math.min(1,Math.sin((h-6.8)/10.6*Math.PI)*1.8)),d=h>6.2&&h<18.2?Math.max(.0,sl):0;bg.copy(night).lerp(dusk,Math.min(1,d*2.4)).lerp(day,Math.max(0,d*1.6-.6));S.background=bg;S.fog.color.copy(bg);amb.intensity=.55+1.5*d;sun.intensity=.15+2.3*d;const sa=(h-12.3)/12*Math.PI;sun.position.set(-Math.sin(sa)*3000,1200+1800*d,1800);sun.color.setHSL(.1,.5*(1-d)+.05,.8);
+ const m=met(T),e=emit(T),h=T%24,sl=Math.max(0,Math.min(1,Math.sin((h-6.8)/10.6*Math.PI)*1.8)),d=h>6.2&&h<18.2?Math.max(.0,sl):0;bg.copy(night).lerp(dusk,Math.min(1,d*2.4)).lerp(day,Math.max(0,d*1.6-.6));S.background=bg;S.fog.color.copy(bg);amb.intensity=.55+1.15*d;sun.intensity=.15+1.6*d;const sa=(h-12.3)/12*Math.PI;sun.position.set(-Math.sin(sa)*3000,1200+1800*d,1800);sun.color.setHSL(.1,.5*(1-d)+.05,.8);
  plume(m,e,dt);if((htick+=dt)>.05||REC){htick=0;heat(m,e)}
  const good=spread(m)<Math.sqrt(Math.max(...SP)*Math.min(...SP));$('#time').textContent=(T>=24?'내일 ':'오늘 ')+hhmm(T);$('#wind').innerHTML=`<b class="${good?'good':'bad'}">${good?'냄새가 위로 흩어지는 시간':'냄새가 낮게 깔리는 시간'}</b><br>${dir(m.wd)}풍 ${m.u.toFixed(1)}m/s, 냄새는 ${dir(m.wd+180)}쪽으로 갑니다`;
  $('#th').style.left=T/48*100+'%';if(document.activeElement!==$('#t'))$('#t').value=T;
