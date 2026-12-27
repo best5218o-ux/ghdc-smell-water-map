@@ -27,7 +27,7 @@ const spread=m=>{let s=0;for(const x of[1000,1500,2000]){const[a,b]=sig(x,m.k);s
 const SP=[...Array(48)].map((_,i)=>spread(met(i)));
 const now=REC?+(Q.get('now')||10):seoul().getUTCHours()+seoul().getUTCMinutes()/60;
 const blk=s=>SP[s]+SP[s+1]+SP[s+2];
-let W0=21;const st=now<14?0:24;let W1=st+9;for(let s=st+9;s<=st+15;s++)if((st||s>=now)&&blk(s)<blk(W1)||W1<now)W1=s;W0=st+21;
+let W0=21;const st=now<15.5?0:24,nh=st?0:Math.round(now);let W1=Math.max(st+9,nh);for(let s=W1+1;s<=st+15;s++)if(blk(s)<blk(W1))W1=s;W0=st+21;   // 추천은 가장 가까운 정시부터, 오후 3시 반까지는 오늘
 const cut=Math.max(0,Math.round((1-blk(W1)/blk(W0))*100));
 let mode=0,fixed=0;                                         // fixed: 조치로 줄어든 배출
 const emit=t=>{const s=mode?W1:W0,e=Math.min(1,Math.max(0,Math.min((t-s)*3,(s+3-t)*3)));return(.25+.75*e)*(1-.6*fixed)};
