@@ -9,3 +9,9 @@
 - 휴대폰 브라우저 「홈 화면에 추가」로 앱처럼 설치됩니다.
 
 실행: 정적 파일이므로 `index.html`을 열거나 GitHub Pages로 서비스합니다.
+
+## 4D 시뮬레이션 (`4d/`)
+
+- 실제 지형·건물·도로 위에 오늘과 내일의 바람 예보를 연결해 냄새 퍼짐을 시간대별로 보여 줍니다. 3시간 작업을 언제 하면 주변 영향이 가장 작은지 추천합니다.
+- 계산: 가우시안 확산식(Briggs 계수), Pasquill 대기안정도. 냄새의 양은 상대값이며 실측 농도가 아닙니다. 비교 시각(밤 9시)은 예시입니다.
+- 자료: Open-Meteo 예보·ERA5, MET Norway 예보(예비), © OpenStreetMap contributors(ODbL), OpenFreeMap, AWS Terrain Tiles, Sentinel-2 cloudless by EOX(CC BY 4.0). 3D 엔진 three.js(MIT).

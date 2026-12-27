@@ -38,7 +38,7 @@ small,.mut{color:var(--mut);font-size:12px}.safe{background:#fdecec;color:#7a1c1
 </style>
 </head>
 <body>
-<header><h1>냄새·물 신뢰 지도 <small style="color:#9fd4f2">시범판 v1</small></h1><p>신고 → 조치 → 공개 → 예측 · 김해시도시개발공사 환경시설 주변</p></header>
+<header><h1>냄새·물 신뢰 지도 <small style="color:#9fd4f2">시범판 v1</small></h1><p>신고 → 조치 → 공개 → 예측 · 김해시도시개발공사 환경시설 주변 · <a href="4d/" style="color:#ffd166;font-weight:700">4D 시뮬레이션 열기</a></p></header>
 <div class="demo"><b>시연판 안내</b> · 지도의 「시연」 표시 신고·조치는 기능 설명용 <b>가상 데이터</b>이며 실제 민원이 아닙니다. 시설 위치도 대략적인 시연용 좌표입니다. 이 화면에서 직접 입력한 신고는 <b>이 기기에만</b> 저장되며 공사에 전달되지 않습니다. 실제 운영 시에는 공사 서버·누리집에 연결합니다.</div>
 <main>
 <section id="s-map" class="on">
@@ -115,7 +115,7 @@ small,.mut{color:var(--mut);font-size:12px}.safe{background:#fdecec;color:#7a1c1
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='ssj_v1';
 // 시연용 가정 좌표(실제 시설 위치 아님)
-const FAC=[{id:'F1',n:'맑은물순환센터(시연 위치)',lat:35.1960,lng:128.8020},{id:'F2',n:'자원화처리시설(시연 위치)',lat:35.2270,lng:128.8560}];
+const FAC=[{id:'F1',n:'맑은물순환센터(화목로 334)',lat:35.1766,lng:128.8743},{id:'F2',n:'자원화처리시설(시연 위치)',lat:35.2270,lng:128.8560}];
 const CHK=['슬러지 탈수·반출 시간 조정','탈취설비 가동 상태 확인','덮개·밀폐 상태 점검','소화조 운전 상태 확인','방류수질 즉시 확인','현장 순찰 및 사진 기록'];
 const RES_BEARING=95; // 시연용: 주거지가 시설 동쪽(방위 95°)이라고 가정
 const GR=0.005;const snap=v=>Math.round(v/GR)*GR;
@@ -135,7 +135,7 @@ const reps=()=>SEED.concat(st.rep).sort((a,b)=>b.t-a.t),acts=()=>SEEDACT.concat(
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 function show(t){$$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(x=>x.classList.toggle('on',x.id==='s-'+t));if(t==='map'){setTimeout(()=>map.invalidateSize(),50);drawMap()}if(t==='pub')pub();if(t==='act')actUI()}
 // 지도
-const map=L.map('map').setView([35.211,128.83],12);
+const map=L.map('map').setView([35.20,128.865],12);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
 const lay=L.layerGroup().addTo(map);let pick=null,pickM=null,picking=false;
 const col=l=>['#2e9e6a','#7fbf3f','#e0c020','#f09020','#e0502a','#b01a1a'][l];
